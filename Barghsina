@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>برق برای همه — مرکز آموزش عملی</title>
+<style>
+  /* ---------- Reset & base ---------- */
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family: "Tahoma", "Verdana", sans-serif;background:#f4f6f8;color:#1f2937}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1050px;margin:0 auto;padding:18px}
+
+  /* ---------- Header / Nav ---------- */
+  header{background:linear-gradient(90deg,#0ea5e9,#0ea5e9);color:#fff;padding:18px 12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 6px rgba(2,6,23,.08)}
+  header .brand{display:flex;gap:12px;align-items:center}
+  header h1{font-size:20px;margin:0;font-weight:700}
+  header p{margin:0;font-size:13px;opacity:.9}
+
+  nav.main{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+  nav.main a{background:transparent;color:#fff;padding:8px 12px;border-radius:8px;transition:background .15s}
+  nav.main a:hover{background:rgba(255,255,255,.12)}
+
+  /* mobile menu */
+  .menu-btn{display:none;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer}
+  @media(max-width:800px){ .menu-btn{display:inline-block} nav.main{display:none} .mobile-nav{display:block} }
+
+  .mobile-nav{display:none;background:#0670a0}
+  .mobile-nav a{display:block;padding:12px;color:#fff;border-bottom:1px solid rgba(255,255,255,.06)}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(180deg,#e6f7ff,#fff);padding:36px;border-radius:12px;margin:18px 0;box-shadow:0 6px 20px rgba(3,102,214,.05)}
+  .hero h2{margin:0 0 8px 0;font-size:26px}
+  .hero p{margin:0;color:#334155}
+
+  /* ---------- Grid & cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:640px){ .grid{grid-template-columns:1fr} }
+
+  .card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+  .card h3{margin:0 0 8px 0;font-size:16px}
+  .card p{margin:0;color:#475569;font-size:14px}
+
+  /* ---------- Articles list ---------- */
+  .articles-list{margin:12px 0;padding:0;list-style:none}
+  .articles-list li{padding:12px;border-bottom:1px solid #eef2f7}
+  .articles-list a{display:block;font-weight:600;color:#0f172a}
+
+  /* ---------- Contact / Form ---------- */
+  .contact {background:#fff;padding:18px;border-radius:10px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+  .field{margin-bottom:10px}
+  input[type="text"], input[type="email"], textarea{
+    width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px
+  }
+  textarea{min-height:110px;resize:vertical}
+  .btn{display:inline-block;background:#0ea5e9;color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+
+  /* loader dots */
+  .dots{font-weight:700;letter-spacing:6px}
+  .dots span{opacity:.2;animation:blink 1s infinite}
+  .dots span:nth-child(2){animation-delay:.18s}
+  .dots span:nth-child(3){animation-delay:.36s}
+  @keyframes blink{50%{opacity:1}}
+
+  /* ---------- Admin / Dashboard ---------- */
+  .admin-panel{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 24px rgba(2,6,23,.04)}
+  .table{width:100%;border-collapse:collapse;margin-top:12px}
+  .table th, .table td{padding:10px;border-bottom:1px solid #eef2f7;text-align:right;vertical-align:top}
+  .small{font-size:13px;color:#64748b}
+
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn-ghost{background:transparent;border:1px solid #cbd5e1;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+  /* footer */
+  footer{margin-top:28px;padding:18px 12px;text-align:center;color:#475569;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand">
+      <div>
+        <h1>برق برای همه</h1>
+        <p>مرکز آموزش عملی برق و الکترونیک — ساده، کاربردی، فارسی</p>
+      </div>
+      <div style="margin-inline-start:auto;display:flex;align-items:center;gap:8px">
+        <button class="menu-btn" id="menuBtn" onclick="toggleMobile()">☰</button>
+      </div>
+    </div>
+
+    <nav class="main" id="mainNav">
+      <a href="#home" onclick="navigate('#home')">خانه</a>
+      <a href="#articles" onclick="navigate('#articles')">مقالات</a>
+      <a href="#about" onclick="navigate('#about')">درباره ما</a>
+      <a href="#contact" onclick="navigate('#contact')">تماس با ما</a>
+      <a href="#admin" onclick="navigate('#admin')">ادمین</a>
+    </nav>
+    <div class="mobile-nav" id="mobileNav" style="display:none">
+      <a href="#home" onclick="navigate('#home')">خانه</a>
+      <a href="#articles" onclick="navigate('#articles')">مقالات</a>
+      <a href="#about" onclick="navigate('#about')">درباره ما</a>
+      <a href="#contact" onclick="navigate('#contact')">تماس با ما</a>
+      <a href="#admin" onclick="navigate('#admin')">ادمین</a>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="app">
+  <!-- Home -->
+  <section id="home" class="hero">
+    <div class="hero">
+      <h2>یادگیری برق برای همه — از مبتدی تا حرفه‌ای</h2>
+      <p>دوره‌ها، مقالات و پروژه‌های عملی در حوزهٔ برق و الکترونیک؛ با تمرین‌های واقعی و زبان فارسی ساده.</p>
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="card">
+        <h3>دوره‌های پایه</h3>
+        <p>آموزش از صفر دربارهٔ مفاهیم اساسی: ولتاژ، جریان، مقاومت و مدارهای ساده.</p>
+      </div>
+      <div class="card">
+        <h3>پروژه‌های عملی</h3>
+        <p>ساخت مدارهای واقعی، اتوماسیون ساده و نکات ایمنی برای هر پروژه.</p>
+      </div>
+      <div class="card">
+        <h3>راهنمای فنی</h3>
+        <p>مقالات تخصصی، نمودارها و دستورالعمل‌های کارگاهی برای علاقه‌مندان.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles -->
+  <section id="articles" style="margin-top:18px">
+    <h2>مقالات آموزشی</h2>
+    <ul class="articles-list">
+      <li><a href="#" onclick="openArticle(1)">تفاوت ولتاژ AC و DC</a> <div class="small">— معرفی کاربردها و مثال‌های عملی</div></li>
+      <li><a href="#" onclick="openArticle(2)">نحوه عملکرد ترانسفورماتور</a> <div class="small">— مبانی و نکات عملی</div></li>
+      <li><a href="#" onclick="openArticle(3)">نکات ایمنی برق خانگی</a> <div class="small">— برای همه خانواده</div></li>
+    </ul>
+  </section>
+
+  <!-- Article Viewer (hidden by default) -->
+  <section id="articleView" style="display:none;margin-top:18px" class="card">
+    <div id="aTitle" style="font-weight:700;font-size:18px"></div>
+    <div id="aContent" style="margin-top:10px;color:#334155"></div>
+    <div style="margin-top:12px"><a href="#" onclick="navigate('#articles')">← بازگشت به مقالات</a></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" style="margin-top:18px">
+    <h2>درباره ما</h2>
+    <p>ما یک گروه آموزشی متشکل از مهندسین و مدرسین فنی هستیم که می‌خواهیم دانش برق را به‌صورت کاربردی و امن به زبان فارسی منتقل کنیم. تمرکز ما روی پروژه‌های عملی و آموزش نکات ایمنی است.</p>
+    <p style="margin-top:8px">اگر دوست داری پروژه یا مقاله‌ای خاص اضافه شود، از طریق بخش تماس اطلاع بده.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="margin-top:18px">
+    <h2>تماس با ما</h2>
+    <div class="contact">
+      <p class="small">فرم زیر پیام را فقط در مرورگر شما ذخیره می‌کند (بدون سرور). اگر می‌خواهی پیام به ایمیل بره یا ذخیره سروری شود، بگو تا راهنمایی کنم.</p>
+
+      <div class="field"><label>نام</label><input id="cName" type="text" placeholder="نام کامل" /></div>
+      <div class="field"><label>ایمیل</label><input id="cEmail" type="email" placeholder="email@example.com" /></div>
+      <div class="field"><label>پیام</label><textarea id="cMessage" placeholder="متن پیام"></textarea></div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+        <button id="sendBtn" class="btn" onclick="sendMessage()">ارسال پیام</button>
+        <div id="loader" class="dots" style="display:none"><span>.</span><span>.</span><span>.</span></div>
+      </div>
+
+      <div id="contactAlert" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- Admin / Login -->
+  <section id="admin" style="margin-top:18px">
+    <h2>ورود ادمین</h2>
+    <div class="card" style="max-width:520px">
+      <div class="field"><label>نام کاربری</label><input id="uUser" type="text" placeholder="نام کاربری" /></div>
+      <div class="field"><label>رمز عبور</label><input id="uPass" type="password" placeholder="رمز عبور" /></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" onclick="adminLogin()">ورود</button>
+        <div id="loginLoader" class="dots" style="display:none"><span>.</span><span>.</span><span>.</span></div>
+      </div>
+      <div id="loginMsg" class="small" style="margin-top:8px;color:#ef4444"></div>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <section id="dashboard" style="display:none;margin-top:18px">
+    <h2>داشبورد ادمین</h2>
+    <div class="admin-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div class="small">کاربر: <strong id="adminName">art4</strong></div>
+        <div class="toolbar">
+          <button class="btn-ghost" onclick="exportMessages()">صادر کردن JSON</button>
+          <button class="btn-ghost" onclick="clearMessages()">حذف همه پیام‌ها</button>
+          <button class="btn" onclick="adminLogout()">خروج</button>
+        </div>
+      </div>
+
+      <table class="table" id="msgsTable" style="margin-top:12px">
+        <thead>
+          <tr><th class="small">تاریخ</th><th class="small">نام</th><th class="small">ایمیل</th><th class="small">پیام</th></tr>
+        </thead>
+        <tbody id="msgsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container small">© ۲۰۲۵ برق برای همه — طراحی شده توسط سینا</div>
+</footer>
+
+<script>
+/* ---------- Inline JS (تماماً داخل همین فایل) ---------- */
+/* داده‌ها در localStorage ذخیره می‌شوند */
+const STORAGE_KEY = 'bf_messages_v1';
+const ADMIN_USER = 'art4';
+const ADMIN_PASS = 'blink2';
+
+/* ناوبری موبایل */
+function toggleMobile(){
+  const el = document.getElementById('mobileNav');
+  if(!el) return;
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+/* navigate to section and hide article view/dashboard appropriately */
+function navigate(hash){
+  // hide article view and dashboard when navigating
+  document.getElementById('articleView').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('loginMsg').textContent = '';
+  // scroll to top of container
+  setTimeout(()=>{ window.location.hash = hash; window.scrollTo({top:0,behavior:'smooth'}); }, 50);
+}
+
+/* Articles data */
+const articles = {
+  1: {title:'تفاوت ولتاژ AC و DC', content:`<p>ولتاژ AC (متناوب) و DC (مستقیم) چه تفاوت‌هایی دارند؟ در AC جهت و مقدار ولتاژ با زمان تغییر می‌کند و در DC ثابت است. AC برای انتقال انرژی در شبکه‌ها مناسب است و DC در باتری‌ها و مدارهای الکترونیکی کاربرد دارد.</p><p>مثال‌ها و مقایسهٔ کاربردی در صنایع و الکترونیک را بررسی کنید.</p>`},
+  2: {title:'نحوه عملکرد ترانسفورماتور', content:`<p>ترانسفورماتور وسیله‌ای است که با القای الکترومغناطیسی ولتاژ را بین دو سیم‌پیچ انتقال می‌دهد و می‌تواند ولتاژ را بالا یا پایین بیاورد. اجزای اصلی شامل هسته آهنی و سیم‌پیچ‌هاست.</p>`},
+  3: {title:'نکات ایمنی برق خانگی', content:`<p>پیش از هر تعمیر، برق را قطع کنید؛ از ابزار عایق استفاده کنید؛ از پریزها و سیم‌کشی پوسیده استفاده نکنید؛ و در صورت دود یا جرقه فوراً محل را ترک کنید.</p>`}
+};
+
+/* article viewer */
+function openArticle(id){
+  const art = articles[id];
+  if(!art) return alert('مقاله یافت نشد');
+  document.getElementById('aTitle').textContent = art.title;
+  document.getElementById('aContent').innerHTML = art.content;
+  document.getElementById('articleView').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* messages storage */
+function loadMessages(){
+  try{ const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : []; } catch(e){ return []; }
+}
+function saveMessages(arr){ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+/* send message (contact) */
+function sendMessage(){
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const message = document.getElementById('cMessage').value.trim();
+  const alertEl = document.getElementById('contactAlert');
+  const loader = document.getElementById('loader');
+  const btn = document.getElementById('sendBtn');
+
+  alertEl.textContent = '';
+  if(!name || !email || !message){ alertEl.textContent = 'لطفاً همهٔ فیلدها را پر کنید.'; alertEl.style.color = '#ef4444'; return; }
+
+  // show loader (سه نقطه)
+  loader.style.display = 'inline-block';
+  btn.disabled = true;
+
+  setTimeout(()=>{
+    const msgs = loadMessages();
+    const now = new Date().toISOString();
+    msgs.unshift({id: Date.now(), name, email, message, date: now});
+    saveMessages(msgs);
+    alertEl.textContent = 'پیام شما ثبت شد. ...';
+    alertEl.style.color = '#16a34a';
+    document.getElementById('cName').value=''; document.getElementById('cEmail').value=''; document.getElementById('cMessage').value='';
+    loader.style.display = 'none';
+    btn.disabled = false;
+  }, 700);
+}
+
+/* admin login */
+function adminLogin(){
+  const u = document.getElementById('uUser').value.trim();
+  const p = document.getElementById('uPass').value;
+  const msg = document.getElementById('loginMsg');
+  const loader = document.getElementById('loginLoader');
+  msg.textContent=''; loader.style.display='inline-block';
+
+  setTimeout(()=>{
+    if(u === ADMIN_USER && p === ADMIN_PASS){
+      // show dashboard
+      document.getElementById('admin').scrollIntoView({behavior:'smooth'});
+      showDashboard();
+      msg.textContent='';
+    } else {
+      msg.textContent = 'نام کاربری یا رمز عبور اشتباه است.';
+    }
+    loader.style.display='none';
+  },400);
+}
+
+/* show dashboard */
+function showDashboard(){
+  document.getElementById('dashboard').style.display = 'block';
+  document.getElementById('articleView').style.display = 'none';
+  // fill messages
+  const rows = loadMessages();
+  const tbody = document.getElementById('msgsBody');
+  if(!rows || rows.length === 0){
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:14px;color:#64748b">هیچ پیامی وجود ندارد.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(r=>`<tr>
+    <td class="small">${new Date(r.date).toLocaleString('fa-IR')}</td>
+    <td>${escapeHtml(r.name)}</td>
+    <td>${escapeHtml(r.email)}</td>
+    <td>${escapeHtml(r.message)}</td>
+  </tr>`).join('');
+}
+
+/* export messages as JSON file */
+function exportMessages(){
+  const data = JSON.stringify(loadMessages(), null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'messages.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* clear messages */
+function clearMessages(){
+  if(!confirm('آیا مطمئن هستید که همهٔ پیام‌ها حذف شوند؟')) return;
+  saveMessages([]);
+  showDashboard();
+  alert('تمام پیام‌ها حذف شدند.');
+}
+
+/* admin logout */
+function adminLogout(){
+  // hide dashboard and go to admin screen
+  document.getElementById('dashboard').style.display = 'none';
+  navigate('#admin');
+}
+
+/* simple escaper */
+function escapeHtml(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* initialize: nothing heavy; but ensure articleView hidden initially */
+document.addEventListener('DOMContentLoaded', ()=>{ document.getElementById('articleView').style.display='none'; });
+</script>
+
+</body>
+</html>
